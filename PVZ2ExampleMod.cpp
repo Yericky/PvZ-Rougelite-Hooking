@@ -233,10 +233,10 @@ void* hkPlayerInfoBuildSymbols(Reflection::CRefManualSymbolBuilder* builder, Ref
 
 #pragma region LossEvent/Reset
 
-typedef int (*InitDefaultProfileCtor)(int a1);
+typedef void* (*InitDefaultProfileCtor)(void* a1);
 InitDefaultProfileCtor oInitDefaultProfile = NULL;
 
-int hkInitDefaultProfile(int a1)
+void* hkInitDefaultProfile(void* a1)
 {
     a1 = oInitDefaultProfile(a1);
     ((PlayerInfo*) a1) -> startingLives = 3;
